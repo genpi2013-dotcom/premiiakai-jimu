@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>特定非営利活動法人 プレミア会 | 北九州市 異業種交流会</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== VARIABLES ===== */
+    :root {
+      --navy:       #0d1f3c;
+      --navy-light: #1a3058;
+      --navy-dark:  #080f1e;
+      --gold:       #c9a84c;
+      --gold-light: #e2c87a;
+      --gold-dark:  #a07c30;
+      --white:      #ffffff;
+      --off-white:  #f7f5f0;
+      --gray:       #888888;
+      --font-serif: 'Noto Serif JP', serif;
+      --font-sans:  'Noto Sans JP', sans-serif;
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--white);
+      color: var(--navy);
+      line-height: 1.7;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ===== UTILITIES ===== */
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section-label {
+      font-family: var(--font-serif);
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+    .section-title span { color: var(--gold); }
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      margin-bottom: 32px;
+    }
+
+    /* ===== HEADER ===== */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(13, 31, 60, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.3);
+      transition: box-shadow 0.3s;
+    }
+    #header.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.4); }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--white);
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      color: var(--navy);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .logo-sub {
+      font-size: 0.58rem;
+      color: var(--gold-light);
+      letter-spacing: 0.15em;
+      display: block;
+      margin-top: 3px;
+      font-weight: 300;
+    }
+    nav { display: flex; gap: 32px; align-items: center; }
+    nav a {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.83rem;
+      letter-spacing: 0.06em;
+      padding: 4px 0;
+      position: relative;
+      transition: color 0.2s;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    nav a:hover { color: var(--gold-light); }
+    nav a:hover::after { width: 100%; }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--navy) !important;
+      padding: 10px 20px !important;
+      border-radius: 2px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { opacity: 0.9; }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(160deg, rgba(8,15,30,0.88) 0%, rgba(13,31,60,0.72) 100%),
+        url('https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding-top: 72px;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 160px;
+      background: linear-gradient(to top, var(--off-white), transparent);
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      padding: 6px 18px;
+      margin-bottom: 32px;
+      font-weight: 300;
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      color: var(--white);
+      line-height: 1.3;
+      margin-bottom: 24px;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--gold-light);
+    }
+    .hero-desc {
+      font-size: clamp(0.92rem, 1.5vw, 1.05rem);
+      color: rgba(255,255,255,0.8);
+      max-width: 520px;
+      margin-bottom: 48px;
+      font-weight: 300;
+      line-height: 2;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--navy);
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 16px 36px;
+      border-radius: 2px;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(255,255,255,0.5);
+      color: var(--white);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      padding: 16px 32px;
+      border-radius: 2px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      animation: bounce 2s infinite;
+    }
+    .hero-scroll::after {
+      content: '';
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(201,168,76,0.8), transparent);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ===== ABOUT ===== */
+    #about { background: var(--off-white); padding: 100px 0; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-image-wrap { position: relative; }
+    .about-image {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      border-radius: 2px;
+      box-shadow: 16px 16px 0 var(--gold);
+    }
+    .about-badge {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      width: 104px;
+      height: 104px;
+      background: var(--navy);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-family: var(--font-serif);
+      border: 2px solid rgba(201,168,76,0.4);
+    }
+    .about-badge-num { font-size: 1.9rem; font-weight: 700; line-height: 1; }
+    .about-badge-txt { font-size: 0.62rem; letter-spacing: 0.12em; margin-top: 5px; }
+    .about-body p {
+      color: #444;
+      font-size: 0.95rem;
+      line-height: 2;
+      margin-bottom: 20px;
+    }
+    .about-stats {
+      display: flex;
+      gap: 36px;
+      margin-top: 40px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(201,168,76,0.3);
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .stat-num span { font-size: 1rem; color: var(--gold); }
+    .stat-label { font-size: 0.76rem; color: var(--gray); letter-spacing: 0.08em; margin-top: 4px; }
+
+    /* ===== BUKAI (部会) ===== */
+    #bukai { padding: 100px 0; background: var(--white); }
+    .bukai-header { text-align: center; margin-bottom: 64px; }
+    .bukai-header .divider { margin: 0 auto 32px; }
+    .bukai-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .bukai-card {
+      background: var(--off-white);
+      border-top: 4px solid var(--gold);
+      padding: 44px 32px 40px;
+      border-radius: 2px;
+      text-align: center;
+      transition: box-shadow 0.3s, transform 0.3s;
+      position: relative;
+    }
+    .bukai-card:hover { box-shadow: 0 12px 40px rgba(13,31,60,0.1); transform: translateY(-4px); }
+    .bukai-icon {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+    .bukai-name {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+      letter-spacing: 0.08em;
+    }
+    .bukai-area {
+      font-size: 0.78rem;
+      color: var(--gold-dark);
+      letter-spacing: 0.15em;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    .bukai-desc { font-size: 0.87rem; color: #555; line-height: 1.85; }
+    .bukai-freq {
+      display: inline-block;
+      margin-top: 20px;
+      background: var(--navy);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      padding: 5px 14px;
+      border-radius: 1px;
+    }
+
+    /* ===== FEATURES ===== */
+    #features { padding: 100px 0; background: var(--off-white); }
+    .features-header { text-align: center; margin-bottom: 64px; }
+    .features-header .divider { margin: 0 auto 32px; }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .feature-card {
+      background: var(--white);
+      padding: 44px 32px;
+      border: 1px solid rgba(13,31,60,0.08);
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .feature-card:hover { box-shadow: 0 12px 40px rgba(13,31,60,0.1); transform: translateY(-4px); }
+    .feature-card:hover::before { transform: scaleX(1); }
+    .feature-icon {
+      width: 54px; height: 54px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 22px;
+    }
+    .feature-title {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .feature-desc { font-size: 0.87rem; color: #555; line-height: 1.85; }
+
+    /* ===== FEE ===== */
+    #fee { background: var(--navy); padding: 100px 0; }
+    #fee .section-title { color: var(--white); }
+    .fee-header { text-align: center; margin-bottom: 56px; }
+    .fee-header .divider { margin: 0 auto 32px; }
+    .fee-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .fee-card {
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 2px;
+      padding: 48px 40px;
+      text-align: center;
+      position: relative;
+      background: rgba(255,255,255,0.03);
+      transition: background 0.3s;
+    }
+    .fee-card:hover { background: rgba(255,255,255,0.06); }
+    .fee-card.featured {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.06);
+    }
+    .fee-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      padding: 4px 12px;
+      margin-bottom: 24px;
+      border-radius: 1px;
+    }
+    .fee-type {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.15em;
+      margin-bottom: 20px;
+    }
+    .fee-price {
+      font-family: var(--font-serif);
+      font-size: 2.8rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .fee-price span { font-size: 1.1rem; color: rgba(255,255,255,0.5); margin-left: 4px; }
+    .fee-note { font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-top: 16px; line-height: 1.7; }
+    .fee-cta {
+      margin-top: 48px;
+      text-align: center;
+    }
+    .fee-cta p { color: rgba(255,255,255,0.55); font-size: 0.85rem; margin-top: 16px; }
+
+    /* ===== NEWS ===== */
+    #news { background: var(--off-white); padding: 100px 0; }
+    .news-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+    .news-more {
+      color: var(--gold-dark);
+      font-size: 0.82rem;
+      letter-spacing: 0.2em;
+      border-bottom: 1px solid rgba(160,124,48,0.4);
+      padding-bottom: 2px;
+      transition: border-color 0.2s;
+    }
+    .news-more:hover { border-color: var(--gold-dark); }
+    .news-list { display: flex; flex-direction: column; }
+    .news-item {
+      display: grid;
+      grid-template-columns: 120px auto 1fr;
+      gap: 24px;
+      align-items: center;
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(13,31,60,0.1);
+      background: transparent;
+      transition: background 0.2s;
+    }
+    .news-item:first-child { border-top: 1px solid rgba(13,31,60,0.1); }
+    .news-item:hover { background: rgba(201,168,76,0.04); }
+    .news-date {
+      font-size: 0.8rem;
+      color: var(--gray);
+      letter-spacing: 0.1em;
+      font-family: var(--font-serif);
+    }
+    .news-cat {
+      display: inline-block;
+      background: rgba(13,31,60,0.07);
+      border: 1px solid rgba(13,31,60,0.15);
+      color: var(--navy-light);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      padding: 3px 10px;
+      border-radius: 1px;
+      white-space: nowrap;
+    }
+    .news-title-link {
+      color: var(--navy);
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .news-title-link:hover { color: var(--gold-dark); }
+
+    /* ===== CTA SECTION ===== */
+    #cta {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #cta::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    }
+    #cta .section-title { color: var(--white); }
+    .cta-desc {
+      color: rgba(255,255,255,0.7);
+      font-size: 1rem;
+      max-width: 500px;
+      margin: 0 auto 48px;
+      line-height: 2;
+    }
+    .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* ===== FOOTER ===== */
+    #footer {
+      background: var(--navy-dark);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      padding: 60px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-logo {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-npo {
+      font-size: 0.68rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 14px;
+    }
+    .footer-desc { color: rgba(255,255,255,0.42); font-size: 0.82rem; line-height: 1.9; }
+    .footer-heading {
+      color: var(--gold);
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      margin-bottom: 18px;
+      font-family: var(--font-serif);
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      color: rgba(255,255,255,0.48);
+      font-size: 0.82rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-copy { color: rgba(255,255,255,0.28); font-size: 0.74rem; }
+    .footer-gold-line {
+      width: 60px; height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 56px; }
+      .about-image { height: 300px; }
+      .about-badge { right: 16px; bottom: 16px; }
+      .bukai-grid { grid-template-columns: 1fr; gap: 20px; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .fee-grid { grid-template-columns: 1fr; max-width: 400px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .news-item { grid-template-columns: 100px auto 1fr; gap: 12px; }
+    }
+    @media (max-width: 640px) {
+      nav { display: none; }
+      .features-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .news-item { grid-template-columns: 1fr; gap: 6px; }
+      .about-stats { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header id="header">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">P</div>
+        <div>
+          プレミア会
+          <span class="logo-sub">特定非営利活動法人 ／ 北九州市</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#about">プレミア会について</a>
+        <a href="#bukai">開催案内</a>
+        <a href="#fee">会費・入会</a>
+        <a href="#contact" class="nav-cta">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">NPO法人 ／ 北九州市 異業種交流会</div>
+      <h1 class="hero-title">
+        業種を超えて、<br />
+        <em>北九州から</em><br />
+        つながる。
+      </h1>
+      <p class="hero-desc">
+        特定非営利活動法人プレミア会は、北九州市を拠点とする
+        経営者・ビジネスパーソンのための異業種交流会です。
+        八幡・小倉・若戸の3部会で毎月活動中。
+        約150名の会員が互いに学び、刺激し合っています。
+      </p>
+      <div class="hero-actions">
+        <a href="#fee" class="btn-primary">入会のご案内 →</a>
+        <a href="#about" class="btn-outline">プレミア会について</a>
+      </div>
+    </div>
+    <div class="hero-scroll">SCROLL</div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-image-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&q=80"
+            alt="プレミア会の交流会の様子"
+            class="about-image"
+          />
+          <div class="about-badge">
+            <span class="about-badge-num">150</span>
+            <span class="about-badge-txt">名の会員</span>
+          </div>
+        </div>
+        <div class="about-body">
+          <span class="section-label">ABOUT US</span>
+          <h2 class="section-title">プレミア会とは</h2>
+          <div class="divider"></div>
+          <p>
+            特定非営利活動法人プレミア会は、北九州市で活動する
+            異業種交流会・経営者交流会です。
+            業種・規模を問わず、志を持つビジネスパーソンが集い、
+            互いの知見を分かち合っています。
+          </p>
+          <p>
+            八幡・小倉・若戸の3つの部会が毎月2〜3回のペースで開催され、
+            会員同士の横のつながりを大切にしながら、
+            地域経済の活性化と会員一人ひとりの成長を支えています。
+          </p>
+          <div class="about-stats">
+            <div class="stat-item">
+              <div class="stat-num">150<span>名</span></div>
+              <div class="stat-label">会員数</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">3<span>部会</span></div>
+              <div class="stat-label">八幡・小倉・若戸</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">月<span>2〜3回</span></div>
+              <div class="stat-label">開催頻度</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BUKAI ===== -->
+  <section id="bukai">
+    <div class="section-inner">
+      <div class="bukai-header">
+        <span class="section-label">BRANCHES</span>
+        <h2 class="section-title">3つの<span>部会</span></h2>
+        <div class="divider"></div>
+        <p style="color:#555; font-size:0.92rem; max-width:520px; margin:0 auto;">
+          北九州市内の3エリアで部会を設け、地域に密着した交流の場を提供しています。<br />
+          お近くの部会からお気軽にご参加ください。
+        </p>
+      </div>
+      <div class="bukai-grid">
+        <div class="bukai-card">
+          <div class="bukai-icon">🏭</div>
+          <h3 class="bukai-name">八幡部会</h3>
+          <p class="bukai-area">八幡東区・八幡西区エリア</p>
+          <p class="bukai-desc">
+            ものづくりの街・八幡を拠点に、製造業をはじめ多様な業種の経営者・ビジネスパーソンが集まります。
+            地域産業の活性化をテーマにした活発な議論が魅力です。
+          </p>
+          <span class="bukai-freq">毎月開催</span>
+        </div>
+        <div class="bukai-card">
+          <div class="bukai-icon">🏙️</div>
+          <h3 class="bukai-name">小倉部会</h3>
+          <p class="bukai-area">小倉北区・小倉南区エリア</p>
+          <p class="bukai-desc">
+            北九州市の中心・小倉を舞台に、サービス業・小売業・士業など幅広い業種が参加。
+            都心型ネットワーキングで新たなビジネスの接点を生み出します。
+          </p>
+          <span class="bukai-freq">毎月開催</span>
+        </div>
+        <div class="bukai-card">
+          <div class="bukai-icon">🌊</div>
+          <h3 class="bukai-name">若戸部会</h3>
+          <p class="bukai-area">若松区・戸畑区エリア</p>
+          <p class="bukai-desc">
+            関門海峡を望む若松・戸畑エリアで、地域密着型の交流会を開催。
+            アットホームな雰囲気の中で、深い信頼関係を築けます。
+          </p>
+          <span class="bukai-freq">毎月開催</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section id="features">
+    <div class="section-inner">
+      <div class="features-header">
+        <span class="section-label">WHY PREMIER</span>
+        <h2 class="section-title">プレミア会の<span>特徴</span></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🤝</div>
+          <h3 class="feature-title">異業種交流で<br />視野が広がる</h3>
+          <p class="feature-desc">製造・小売・サービス・士業など多様な業種の経営者が集います。自分の業界の常識を超えた発想と出会いが、新たなビジネスのヒントになります。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏙️</div>
+          <h3 class="feature-title">北九州に根ざした<br />地域ネットワーク</h3>
+          <p class="feature-desc">北九州市内3エリアに部会を持ち、地域の経営者と深くつながれます。地元に密着したビジネスパートナー探しに最適な環境です。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📅</div>
+          <h3 class="feature-title">毎月2〜3回の<br />充実した開催</h3>
+          <p class="feature-desc">各部会が毎月定期的に開催。参加しやすいスケジュールで、継続的なコミュニティへの参加が可能です。年間を通じて人脈が積み上がります。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💼</div>
+          <h3 class="feature-title">NPO法人による<br />信頼の運営</h3>
+          <p class="feature-desc">特定非営利活動法人として透明性ある運営を行っています。営利目的でない、会員のための会として信頼と品格を大切にしています。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💡</div>
+          <h3 class="feature-title">学びと刺激の<br />ある場</h3>
+          <p class="feature-desc">各回のゲストスピーカーや会員によるプレゼンなど、交流だけでなく学びの機会も豊富。経営者としての視点を磨き続けられます。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌱</div>
+          <h3 class="feature-title">リーズナブルな<br />会費設定</h3>
+          <p class="feature-desc">月払い5,000円・年払い70,000円の明快な会費体系。継続しやすい設定で、長期的な人脈づくりをサポートします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEE ===== -->
+  <section id="fee">
+    <div class="section-inner">
+      <div class="fee-header">
+        <span class="section-label">MEMBERSHIP FEE</span>
+        <h2 class="section-title" style="color:#fff;">会費・<span>入会案内</span></h2>
+        <div class="divider" style="margin:0 auto 32px;"></div>
+        <p style="color:rgba(255,255,255,0.6); font-size:0.9rem;">
+          シンプルな料金体系で、ご都合に合わせてお選びいただけます。
+        </p>
+      </div>
+      <div class="fee-grid">
+        <div class="fee-card">
+          <p class="fee-type">月 払 い</p>
+          <div class="fee-price">5,000<span>円／月</span></div>
+          <p class="fee-note">
+            毎月の支払いで気軽にスタート。<br />
+            まずは試してみたい方におすすめです。
+          </p>
+        </div>
+        <div class="fee-card featured">
+          <div class="fee-badge">おすすめ</div>
+          <p class="fee-type">年 払 い</p>
+          <div class="fee-price">70,000<span>円／年</span></div>
+          <p class="fee-note">
+            月払いより年間14,000円お得。<br />
+            継続参加でさらに深い人脈を築けます。
+          </p>
+        </div>
+      </div>
+      <div class="fee-cta">
+        <a href="#contact" class="btn-primary" style="display:inline-flex;">入会・見学のお問い合わせはこちら →</a>
+        <p>まずはゲスト参加・見学も歓迎しております。お気軽にご連絡ください。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWS ===== -->
+  <section id="news">
+    <div class="section-inner">
+      <div class="news-header">
+        <div>
+          <span class="section-label">NEWS & EVENTS</span>
+          <h2 class="section-title">お知らせ・<span>開催情報</span></h2>
+          <div class="divider"></div>
+        </div>
+        <a href="#" class="news-more">すべて見る →</a>
+      </div>
+      <div class="news-list">
+        <div class="news-item">
+          <span class="news-date">2026.05.20</span>
+          <span class="news-cat">小倉部会</span>
+          <a href="#" class="news-title-link">5月 小倉部会 定例交流会のご案内 ─ 小倉北区内会場にて開催</a>
+        </div>
+        <div class="news-item">
+          <span class="news-date">2026.05.14</span>
+          <span class="news-cat">八幡部会</span>
+          <a href="#" class="news-title-link">5月 八幡部会 定例交流会のご案内</a>
+        </div>
+        <div class="news-item">
+          <span class="news-date">2026.05.01</span>
+          <span class="news-cat">お知らせ</span>
+          <a href="#" class="news-title-link">2026年度 新会員・見学者を募集しています</a>
+        </div>
+        <div class="news-item">
+          <span class="news-date">2026.04.22</span>
+          <span class="news-cat">若戸部会</span>
+          <a href="#" class="news-title-link">4月 若戸部会 交流会レポート ─ 20名が参加</a>
+        </div>
+        <div class="news-item">
+          <span class="news-date">2026.04.10</span>
+          <span class="news-cat">全体</span>
+          <a href="#" class="news-title-link">令和7年度 総会のご報告</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT / CTA ===== -->
+  <section id="contact">
+    <div style="padding:100px 0; background:linear-gradient(135deg,#080f1e 0%,#0d1f3c 100%); text-align:center; position:relative; overflow:hidden;">
+      <div style="position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(201,168,76,0.08) 0%,transparent 70%);"></div>
+      <div class="section-inner" style="position:relative; z-index:1;">
+        <span class="section-label">CONTACT</span>
+        <h2 class="section-title" style="color:#fff; margin-bottom:16px;">
+          まずは<span>お気軽に</span><br />ご連絡ください。
+        </h2>
+        <p style="color:rgba(255,255,255,0.65); font-size:0.97rem; max-width:480px; margin:0 auto 48px; line-height:2;">
+          入会のご相談、見学・ゲスト参加のお申し込み、<br />
+          活動内容のお問い合わせなど、何でもどうぞ。<br />
+          担当者より折り返しご連絡いたします。
+        </p>
+        <div class="cta-actions">
+          <a href="mailto:info@premierkai.jp" class="btn-primary">メールでお問い合わせ</a>
+          <a href="#" class="btn-outline" style="border-color:rgba(201,168,76,0.5); color:var(--gold-light);">お問い合わせフォーム</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="footer">
+    <div class="section-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <div class="logo-icon" style="flex-shrink:0; width:34px; height:34px;">P</div>
+            プレミア会
+          </div>
+          <span class="footer-npo">特定非営利活動法人</span>
+          <p class="footer-desc">
+            北九州市を拠点とする異業種交流会・経営者交流会。<br />
+            八幡・小倉・若戸の3部会で毎月活動中。<br />
+            会員約150名が業種を超えてつながっています。
+          </p>
+        </div>
+        <div>
+          <p class="footer-heading">MENU</p>
+          <ul class="footer-links">
+            <li><a href="#about">プレミア会について</a></li>
+            <li><a href="#bukai">開催案内（部会）</a></li>
+            <li><a href="#features">プレミア会の特徴</a></li>
+            <li><a href="#fee">会費・入会</a></li>
+            <li><a href="#news">お知らせ</a></li>
+            <li><a href="#contact">お問い合わせ</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">POLICY</p>
+          <ul class="footer-links">
+            <li><a href="#">プライバシーポリシー</a></li>
+            <li><a href="#">特定商取引法に基づく表記</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-gold-line"></div>
+        <p class="footer-copy">© 2026 特定非営利活動法人 プレミア会 All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    });
+  </script>
+</body>
+</html>
